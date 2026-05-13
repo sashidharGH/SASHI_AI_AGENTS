@@ -8,7 +8,11 @@ from langchain_openai import ChatOpenAI
 from langchain_groq import ChatGroq
 
 # Load environment variables
-load_dotenv()
+from dotenv import load_dotenv
+from pathlib import Path
+
+env_path = Path(__file__).resolve().parent.parent / ".env"
+load_dotenv(dotenv_path=env_path)
 
 # Read variables
 provider = os.getenv("LLM_PROVIDER")
@@ -18,6 +22,11 @@ model_name = os.getenv("LLM_MODEL")
 # Initialize dynamically
 from langchain_openai import ChatOpenAI
 from langchain_groq import ChatGroq
+
+print("Provider:", provider)
+print("Model:", model_name)
+print("API Key:", api_key[:10] if api_key else "NOT FOUND")
+print(type(api_key))
 
 llm_providers = {
     "openai": lambda: ChatOpenAI(
